@@ -6,22 +6,42 @@
     <title>Grounded or Not — Policy Claim Checker</title>
     <style>
       :root {
-        --bg: #f7f8fa;
-        --card: #ffffff;
-        --border: #dfe3ea;
-        --text: #161b26;
-        --muted: #5a6475;
-        --supported: #147d4b;
-        --supported-bg: #eaf8f0;
-        --partial: #9a5b13;
-        --partial-bg: #fff5e6;
-        --unsupported: #9a5b13;
-        --unsupported-bg: #fff5e6;
-        --contradicts: #b42318;
-        --contradicts-bg: #fef3f2;
-        --offtopic: #475467;
-        --offtopic-bg: #f2f4f7;
-        --accent: #175cd3;
+        --bg: #f4f6f9;
+        --surface: #ffffff;
+        --surface-muted: #f8fafc;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --ink: #0f172a;
+        --ink-secondary: #475569;
+        --ink-muted: #64748b;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-soft: #eff6ff;
+
+        --supported: #047857;
+        --supported-bg: #ecfdf5;
+        --supported-border: #a7f3d0;
+
+        --partial: #b45309;
+        --partial-bg: #fffbeb;
+        --partial-border: #fde68a;
+
+        --unsupported: #c2410c;
+        --unsupported-bg: #fff7ed;
+        --unsupported-border: #fed7aa;
+
+        --contradicts: #be123c;
+        --contradicts-bg: #fff1f2;
+        --contradicts-border: #fecdd3;
+
+        --offtopic: #475569;
+        --offtopic-bg: #f1f5f9;
+        --offtopic-border: #cbd5e1;
+
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+        --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+        --radius: 14px;
+        --radius-sm: 10px;
       }
 
       * {
@@ -30,219 +50,690 @@
 
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.5;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background:
+          radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.06), transparent 36%),
+          radial-gradient(circle at 88% 4%, rgba(16, 185, 129, 0.05), transparent 32%),
+          var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
       }
 
-      main {
-        max-width: 960px;
+      code,
+      pre,
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+
+      .page {
+        max-width: 1080px;
         margin: 0 auto;
-        padding: 32px 20px 64px;
+        padding: 28px 20px 72px;
+      }
+
+      /* Header */
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--ink-secondary);
+        font-size: 0.78rem;
+        font-weight: 600;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 10px;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #10b981;
       }
 
       h1 {
         margin: 0 0 6px;
-        font-size: 1.75rem;
+        font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+        letter-spacing: -0.025em;
+        line-height: 1.15;
       }
 
       .subtitle {
-        margin: 0 0 24px;
-        color: var(--muted);
+        margin: 0;
+        color: var(--ink-secondary);
+        max-width: 660px;
+        font-size: 0.96rem;
       }
 
-      .examples {
+      .top-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 20px;
+        align-items: center;
+        gap: 10px;
       }
 
-      button {
-        font: inherit;
-        cursor: pointer;
-        border-radius: 8px;
+      .pill-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        background: var(--surface);
         border: 1px solid var(--border);
-        background: var(--card);
-        color: var(--text);
-        padding: 8px 12px;
-        font-size: 0.9rem;
-      }
-
-      button:hover {
-        border-color: var(--accent);
-      }
-
-      button.primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.84rem;
         font-weight: 600;
-        padding: 10px 18px;
+        box-shadow: var(--shadow-sm);
+        transition: border-color 0.15s ease, transform 0.15s ease;
       }
 
-      .grid {
+      .pill-link:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+
+      .cli-pill {
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-size: 0.8rem;
+      }
+
+      /* Scenario selector */
+      .section-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        margin: 0 0 10px;
+      }
+
+      .scenarios {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .scenario-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        text-align: left;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+      }
+
+      .scenario-btn:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+
+      .scenario-btn.active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      }
+
+      .scenario-meta {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .tag {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        color: var(--ink-muted);
+      }
+
+      .scenario-title {
+        font-size: 0.88rem;
+        font-weight: 650;
+        line-height: 1.3;
+      }
+
+      /* Editors */
+      .editor-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 16px;
       }
 
-      @media (max-width: 720px) {
-        .grid {
+      @media (max-width: 780px) {
+        .editor-grid {
           grid-template-columns: 1fr;
         }
       }
 
       .card {
-        background: var(--card);
+        background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 16px;
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .field-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
       }
 
       label {
-        display: block;
-        font-weight: 600;
-        margin-bottom: 8px;
+        font-weight: 700;
         font-size: 0.92rem;
+        color: var(--ink);
+      }
+
+      .field-hint {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
       }
 
       textarea {
         width: 100%;
-        min-height: 140px;
-        padding: 10px 12px;
+        min-height: 152px;
+        padding: 12px 13px;
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-muted);
+        color: var(--ink);
         font: inherit;
         font-size: 0.92rem;
+        line-height: 1.5;
         resize: vertical;
+        transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
       }
 
-      .required-box {
-        margin-top: 16px;
+      textarea:focus {
+        outline: none;
+        background: var(--surface);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
       }
 
-      .required-box textarea {
-        min-height: 70px;
+      .required-card {
+        margin-top: 14px;
       }
 
-      .actions {
-        margin: 16px 0 24px;
+      .required-card textarea {
+        min-height: 76px;
+      }
+
+      /* Action bar */
+      .action-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 16px 0 22px;
+      }
+
+      .action-left {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
+      }
+
+      .btn {
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 10px 16px;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      }
+
+      .btn:hover {
+        border-color: var(--border-strong);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.24);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      .live-note {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      /* Results panel */
+      .results-card {
+        box-shadow: var(--shadow-md);
+        padding: 22px;
+      }
+
+      .summary-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .summary-title {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .summary-title h2 {
+        margin: 0;
+        font-size: 1.05rem;
       }
 
       .badge {
-        display: inline-block;
-        padding: 3px 9px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
         border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
+        font-size: 0.76rem;
+        font-weight: 750;
+        letter-spacing: 0.03em;
+        border: 1px solid transparent;
       }
 
       .badge-SUPPORTED {
         color: var(--supported);
         background: var(--supported-bg);
+        border-color: var(--supported-border);
       }
-      .badge-PARTIALLY_SUPPORTED,
+
+      .badge-PARTIALLY_SUPPORTED {
+        color: var(--partial);
+        background: var(--partial-bg);
+        border-color: var(--partial-border);
+      }
+
       .badge-UNSUPPORTED {
         color: var(--unsupported);
         background: var(--unsupported-bg);
+        border-color: var(--unsupported-border);
       }
+
       .badge-CONTRADICTS {
         color: var(--contradicts);
         background: var(--contradicts-bg);
+        border-color: var(--contradicts-border);
       }
+
       .badge-OFF_TOPIC {
         color: var(--offtopic);
         background: var(--offtopic-bg);
+        border-color: var(--offtopic-border);
       }
 
+      .metric-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .metric-chip {
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        color: var(--ink-secondary);
+      }
+
+      /* Proportion bar */
+      .proportion-track {
+        display: flex;
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--offtopic-bg);
+        margin: 14px 0 18px;
+      }
+
+      .seg-SUPPORTED { background: #10b981; }
+      .seg-UNSUPPORTED { background: #f59e0b; }
+      .seg-CONTRADICTS { background: #e11d48; }
+      .seg-OFF_TOPIC { background: #94a3b8; }
+
+      /* Claims */
       .claim-list {
         list-style: none;
         padding: 0;
-        margin: 14px 0 0;
+        margin: 0;
         display: grid;
-        gap: 10px;
+        gap: 12px;
       }
 
       .claim-item {
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px 14px;
+        border-left-width: 4px;
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        background: var(--surface);
       }
 
-      .claim-header {
+      .claim-item.verdict-SUPPORTED { border-left-color: #10b981; }
+      .claim-item.verdict-UNSUPPORTED { border-left-color: #f59e0b; }
+      .claim-item.verdict-CONTRADICTS { border-left-color: #e11d48; }
+      .claim-item.verdict-OFF_TOPIC { border-left-color: #94a3b8; }
+
+      .claim-top {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .claim-index {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .score-wrap {
+        display: inline-flex;
+        align-items: center;
         gap: 8px;
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      .score-bar {
+        width: 64px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--offtopic-bg);
+        overflow: hidden;
+      }
+
+      .score-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 999px;
+      }
+
+      .claim-text {
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--ink);
         margin-bottom: 6px;
       }
 
-      .score {
-        color: var(--muted);
-        font-size: 0.82rem;
+      .claim-reason {
+        font-size: 0.87rem;
+        color: var(--ink-secondary);
       }
 
-      .meta {
-        margin-top: 6px;
-        font-size: 0.86rem;
-        color: var(--muted);
+      .evidence-box {
+        margin-top: 10px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        font-size: 0.84rem;
+        color: var(--ink-secondary);
       }
 
-      .missing-section {
-        margin-top: 18px;
-        padding-top: 14px;
+      .token-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .tok {
+        font-size: 0.75rem;
+        padding: 2px 7px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+      }
+
+      .tok-match {
+        background: var(--supported-bg);
+        border-color: var(--supported-border);
+        color: var(--supported);
+      }
+
+      .tok-miss {
+        background: var(--unsupported-bg);
+        border-color: var(--unsupported-border);
+        color: var(--unsupported);
+      }
+
+      /* Required facts audit */
+      .audit-box {
+        margin-top: 20px;
+        padding-top: 18px;
         border-top: 1px solid var(--border);
+      }
+
+      .audit-ok {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        background: var(--supported-bg);
+        border: 1px solid var(--supported-border);
+        color: var(--supported);
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      /* JSON drawer & limitations */
+      details {
+        margin-top: 16px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent);
+        user-select: none;
+      }
+
+      pre {
+        margin: 10px 0 0;
+        padding: 14px;
+        border-radius: var(--radius-sm);
+        background: #0f172a;
+        color: #e2e8f0;
+        font-size: 0.8rem;
+        overflow-x: auto;
+      }
+
+      .notes-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      @media (max-width: 780px) {
+        .notes-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .notes-card h3 {
+        margin: 0 0 8px;
+        font-size: 0.96rem;
+      }
+
+      .notes-card ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--ink-secondary);
+        font-size: 0.86rem;
+      }
+
+      .notes-card li + li {
+        margin-top: 5px;
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Grounded or Not</h1>
-      <p class="subtitle">
-        Compare an AI support answer against a policy reference document, claim by claim.
-        Runs 100% deterministically in your browser using <code>src/checker.js</code>.
-      </p>
-
-      <div class="examples" id="example-buttons"></div>
-
-      <div class="grid">
-        <div class="card">
-          <label for="reference">Reference policy document</label>
-          <textarea id="reference"></textarea>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Zero-dependency deterministic policy checker
+          </div>
+          <h1>Grounded or Not</h1>
+          <p class="subtitle">
+            Inspect an AI support answer claim by claim against a reference policy document to spot
+            unsupported promises, direct contradictions, off-topic filler, and omitted required facts.
+          </p>
         </div>
-        <div class="card">
-          <label for="answer">AI assistant answer</label>
-          <textarea id="answer"></textarea>
+
+        <div class="top-links">
+          <span class="cli-pill mono">npm start</span>
+          <a
+            class="pill-link"
+            href="https://github.com/lakshmicharvyheydoc/grounded-or-not"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repository ↗
+          </a>
         </div>
+      </header>
+
+      <p class="section-label">Example scenarios (3 core + 2 stretch)</p>
+      <div class="scenarios" id="example-buttons"></div>
+
+      <section class="editor-grid">
+        <div class="card">
+          <div class="field-head">
+            <label for="reference">Reference policy document</label>
+            <span class="field-hint" id="ref-count"></span>
+          </div>
+          <textarea id="reference" spellcheck="false"></textarea>
+        </div>
+
+        <div class="card">
+          <div class="field-head">
+            <label for="answer">AI assistant answer</label>
+            <span class="field-hint" id="ans-count"></span>
+          </div>
+          <textarea id="answer" spellcheck="false"></textarea>
+        </div>
+      </section>
+
+      <section class="card required-card">
+        <div class="field-head">
+          <label for="required">Required facts to enforce (optional, one per line)</label>
+          <span class="field-hint">Stretch: flags omitted or contradicted rules</span>
+        </div>
+        <textarea id="required" spellcheck="false" placeholder="e.g. A $7 return shipping fee is deducted from the refund unless the item arrived damaged."></textarea>
+      </section>
+
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn btn-primary" id="run-btn" type="button">Check grounding</button>
+          <button class="btn" id="clear-btn" type="button">Clear</button>
+        </div>
+        <span class="live-note">Updates automatically as you type · Runs locally via <code>src/checker.js</code></span>
       </div>
 
-      <div class="card required-box">
-        <label for="required">Required facts to enforce (optional, one per line)</label>
-        <textarea id="required"></textarea>
-      </div>
+      <section class="card results-card" id="results" aria-live="polite"></section>
 
-      <div class="actions">
-        <button class="primary" id="run-btn">Check grounding</button>
-      </div>
-
-      <section class="card" id="results" aria-live="polite"></section>
+      <section class="notes-grid">
+        <div class="card notes-card">
+          <h3>Where this deterministic checker gets it wrong</h3>
+          <ul>
+            <li><strong>Paraphrasing:</strong> Synonyms like <em>"within a month"</em> vs <em>"30 days"</em> can be marked unsupported.</li>
+            <li><strong>Scope widening:</strong> <em>"All items"</em> vs <em>"Defective electronics"</em> shares high token overlap and can slip through.</li>
+            <li><strong>Cross-sentence synthesis:</strong> Combining two separate policy sentences in one claim lowers single-sentence match score.</li>
+          </ul>
+        </div>
+        <div class="card notes-card">
+          <h3>What I would change with more time</h3>
+          <ul>
+            <li>Extract structured <code>(subject, condition, value, polarity)</code> frames instead of bag-of-stems overlap.</li>
+            <li>Add a lightweight NLI or embedding fallback for uncertain claims so valid paraphrases pass cleanly.</li>
+            <li>Ignore polite conversational framing (e.g. <em>"Happy to help!"</em>) instead of scoring it as off-topic.</li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <script type="module">
-      import { checkGrounding } from './src/checker.js';
+      import { checkGrounding, splitIntoSentences } from './src/checker.js';
       import { EXAMPLE_CASES } from './src/examples.js';
 
       const refEl = document.getElementById('reference');
       const ansEl = document.getElementById('answer');
       const reqEl = document.getElementById('required');
+      const refCountEl = document.getElementById('ref-count');
+      const ansCountEl = document.getElementById('ans-count');
       const resultsEl = document.getElementById('results');
       const buttonsEl = document.getElementById('example-buttons');
+
+      let activeId = null;
+
+      const SHORT_LABELS = {
+        supported: '1. Supported',
+        unsupported: '2. Unsupported',
+        partial: '3. In-between',
+        contradicts: '4. Contradicts',
+        off_topic: '5. Off-topic',
+      };
 
       function escapeHtml(str) {
         return String(str)
@@ -252,82 +743,172 @@
           .replaceAll('"', '&quot;');
       }
 
+      function updateScenarioHighlight() {
+        for (const btn of buttonsEl.querySelectorAll('.scenario-btn')) {
+          btn.classList.toggle('active', btn.dataset.id === activeId);
+        }
+      }
+
       function render() {
+        const refSentences = splitIntoSentences(refEl.value);
+        const ansSentences = splitIntoSentences(ansEl.value);
+        refCountEl.textContent = `${refSentences.length} policy sentence(s)`;
+        ansCountEl.textContent = `${ansSentences.length} claim(s)`;
+
         const requiredFacts = reqEl.value
           .split(/\r?\n/)
           .map((line) => line.trim())
           .filter(Boolean);
 
         const result = checkGrounding(refEl.value, ansEl.value, { requiredFacts });
+        const total = Math.max(result.totalClaims, 1);
 
-        const claimsHtml = result.claims
+        const segments = ['SUPPORTED', 'UNSUPPORTED', 'CONTRADICTS', 'OFF_TOPIC']
+          .filter((k) => result.counts[k] > 0)
           .map(
-            (c) => `
-              <li class="claim-item">
-                <div class="claim-header">
-                  <span class="badge badge-${c.verdict}">${c.verdict}</span>
-                  <span class="score">Coverage score: ${c.score}</span>
-                </div>
-                <div>${escapeHtml(c.claim)}</div>
-                <div class="meta">${escapeHtml(c.reason)}</div>
-                ${
-                  c.evidence
-                    ? `<div class="meta"><strong>Closest reference:</strong> "${escapeHtml(c.evidence)}"</div>`
-                    : ''
-                }
-              </li>`
+            (k) =>
+              `<div class="seg-${k}" style="width: ${(result.counts[k] / total) * 100}%" title="${k}: ${result.counts[k]}"></div>`
           )
           .join('');
 
-        const missingHtml =
-          result.missingRequiredFacts.length > 0
-            ? `
-              <div class="missing-section">
-                <strong>Required facts omitted or contradicted:</strong>
+        const claimsHtml = result.claims
+          .map((c, idx) => {
+            const pct = Math.round(c.score * 100);
+            const matchedChips = (c.matchedTokens || [])
+              .map((t) => `<span class="tok tok-match mono">✓ ${escapeHtml(t)}</span>`)
+              .join('');
+            const missedChips = (c.unmatchedTokens || [])
+              .map((t) => `<span class="tok tok-miss mono">+ ${escapeHtml(t)}</span>`)
+              .join('');
+
+            return `
+              <li class="claim-item verdict-${c.verdict}">
+                <div class="claim-top">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="claim-index">CLAIM ${idx + 1}</span>
+                    <span class="badge badge-${c.verdict}">${c.verdict}</span>
+                  </div>
+                  <div class="score-wrap">
+                    <span>Match ${pct}%</span>
+                    <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
+                  </div>
+                </div>
+                <div class="claim-text">${escapeHtml(c.claim)}</div>
+                <div class="claim-reason">${escapeHtml(c.reason)}</div>
+                ${
+                  c.evidence
+                    ? `<div class="evidence-box"><strong>Closest policy evidence:</strong> "${escapeHtml(c.evidence)}"</div>`
+                    : ''
+                }
+                ${
+                  matchedChips || missedChips
+                    ? `<div class="token-row">${matchedChips}${missedChips}</div>`
+                    : ''
+                }
+              </li>`;
+          })
+          .join('');
+
+        let auditHtml = '';
+        if (requiredFacts.length > 0) {
+          if (result.missingRequiredFacts.length === 0) {
+            auditHtml = `
+              <div class="audit-box">
+                <div class="audit-ok">✓ Required facts audit: all ${requiredFacts.length} required fact(s) covered</div>
+              </div>`;
+          } else {
+            auditHtml = `
+              <div class="audit-box">
+                <p class="section-label">Required facts audit (${result.missingRequiredFacts.length} flagged)</p>
                 <ul class="claim-list">
                   ${result.missingRequiredFacts
                     .map(
                       (m) => `
-                        <li class="claim-item">
-                          <span class="badge badge-${m.status === 'CONTRADICTED' ? 'CONTRADICTS' : 'UNSUPPORTED'}">${m.status}</span>
-                          <div style="margin-top:6px;">${escapeHtml(m.fact)}</div>
-                          <div class="meta">${escapeHtml(m.reason)}</div>
+                        <li class="claim-item verdict-${m.status === 'CONTRADICTED' ? 'CONTRADICTS' : 'UNSUPPORTED'}">
+                          <div class="claim-top">
+                            <span class="badge badge-${m.status === 'CONTRADICTED' ? 'CONTRADICTS' : 'UNSUPPORTED'}">${m.status}</span>
+                          </div>
+                          <div class="claim-text">${escapeHtml(m.fact)}</div>
+                          <div class="claim-reason">${escapeHtml(m.reason)}</div>
                         </li>`
                     )
                     .join('')}
                 </ul>
-              </div>`
-            : '';
+              </div>`;
+          }
+        }
 
         resultsEl.innerHTML = `
-          <div class="claim-header">
-            <div>
-              <strong>Overall verdict:</strong>
-              <span class="badge badge-${result.overallVerdict}">${result.overallVerdict}</span>
+          <div class="summary-banner">
+            <div class="summary-title">
+              <h2>Overall verdict</h2>
+              <span class="badge badge-${result.overallVerdict}">${result.overallVerdict.replaceAll('_', ' ')}</span>
             </div>
-            <span class="score">${result.totalClaims} claim(s)</span>
+            <div class="metric-strip">
+              <span class="metric-chip">${result.counts.SUPPORTED} supported</span>
+              <span class="metric-chip">${result.counts.UNSUPPORTED} unsupported</span>
+              <span class="metric-chip">${result.counts.CONTRADICTS} contradicts</span>
+              <span class="metric-chip">${result.counts.OFF_TOPIC} off-topic</span>
+            </div>
           </div>
-          <ul class="claim-list">${claimsHtml || '<li class="meta">Enter an answer above to check.</li>'}</ul>
-          ${missingHtml}
+
+          <div class="proportion-track">${segments}</div>
+
+          <ul class="claim-list">
+            ${claimsHtml || '<li class="live-note">Enter an AI answer above to inspect individual claims.</li>'}
+          </ul>
+
+          ${auditHtml}
+
+          <details>
+            <summary>Inspect raw JSON output</summary>
+            <pre class="mono">${escapeHtml(JSON.stringify(result, null, 2))}</pre>
+          </details>
         `;
       }
 
       function loadExample(example) {
+        activeId = example.id;
         refEl.value = example.reference;
         ansEl.value = example.answer;
         reqEl.value = (example.requiredFacts || []).join('\n');
+        updateScenarioHighlight();
         render();
       }
 
       EXAMPLE_CASES.forEach((ex) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = ex.title;
+        btn.className = 'scenario-btn';
+        btn.dataset.id = ex.id;
+        btn.innerHTML = `
+          <div class="scenario-meta">
+            <span class="tag">${escapeHtml(ex.category)}</span>
+            <span class="badge badge-${ex.expectedOverall}">${ex.expectedOverall.replaceAll('_', ' ')}</span>
+          </div>
+          <div class="scenario-title">${escapeHtml(SHORT_LABELS[ex.id] || ex.title)}</div>
+        `;
         btn.addEventListener('click', () => loadExample(ex));
         buttonsEl.appendChild(btn);
       });
 
+      [refEl, ansEl, reqEl].forEach((el) => {
+        el.addEventListener('input', () => {
+          activeId = null;
+          updateScenarioHighlight();
+          render();
+        });
+      });
+
       document.getElementById('run-btn').addEventListener('click', render);
+      document.getElementById('clear-btn').addEventListener('click', () => {
+        activeId = null;
+        ansEl.value = '';
+        reqEl.value = '';
+        updateScenarioHighlight();
+        render();
+      });
+
       loadExample(EXAMPLE_CASES[2]);
     </script>
   </body>
