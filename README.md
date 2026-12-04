@@ -2,6 +2,10 @@
 
 A zero-dependency, deterministic claim-level grounding checker for verifying AI support answers against a reference policy document.
 
+## Live demo
+
+- **Web demo (GitHub Pages):** https://lakshmicharvyheydoc.github.io/grounded-or-not/
+
 ## Quick start (one command)
 
 Requires Node.js 18+ (built with Node 22; no `npm install` needed).
@@ -54,6 +58,8 @@ node src/cli.js --ref policy.txt --answer answer.txt --json
 - `src/examples.js` — Sample return/refund policy and 5 self-written test cases (3 core, 2 stretch).
 - `src/cli.js` — Zero-dependency CLI supporting `--demo`, `--ref`/`--answer`, `--ref-text`/`--answer-text`, `--required`, and `--json`.
 - `test/checker.test.js` — Automated test suite using Node's built-in `node:test` runner.
+- `index.html` — Zero-build browser UI importing `src/checker.js` and `src/examples.js` directly.
+- `.github/workflows/ci.yml` — GitHub Actions workflow running `npm test` and `npm start` on push.
 
 ## Where this checker gets it wrong
 
