@@ -1,0 +1,11 @@
+[REFERENCE]
+Standard library books may be borrowed for 21 days and renewed up to two times unless requested by another patron.
+Overdue books incur a late fee of $0.25 per day, capped at $10 per item.
+Digital audiobooks automatically expire at the end of the 14-day lending period.
+Reference-only encyclopedias cannot be checked out of the building.
+
+[ANSWER]
+Overdue books do not incur any late fees for community members.
+Patrons receive unlimited renewals on all borrowed library books.
+The library provides free weekend home delivery for physical hardcover novels.
+Reference-only encyclopedias can be checked out for overnight study.

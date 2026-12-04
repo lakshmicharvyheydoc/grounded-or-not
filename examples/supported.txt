@@ -1,0 +1,11 @@
+[REFERENCE]
+Remote employees must maintain core collaboration hours from 10:00 AM to 3:00 PM in their team's primary time zone.
+Full-time staff receive a $500 home office equipment stipend during their first 90 days of employment.
+Any lost or stolen company laptop must be reported to the IT security desk within 24 hours.
+Reimbursements for approved internet expenses are capped at $75 per month and require a monthly invoice.
+
+[ANSWER]
+Remote employees must maintain core collaboration hours from 10:00 AM to 3:00 PM in their team's primary time zone.
+Full-time staff receive a $500 home office equipment stipend during their first 90 days of employment.
+Lost or stolen company laptops must be reported to the IT security desk within 24 hours.
+Approved internet expense reimbursements are capped at $75 per month and require a monthly invoice.
