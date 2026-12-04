@@ -1,0 +1,22 @@
+{
+  "name": "grounded-or-not",
+  "version": "1.0.0",
+  "description": "Deterministic claim-level grounding checker for AI support answers against reference policy documents.",
+  "type": "module",
+  "main": "src/checker.js",
+  "bin": {
+    "grounded-or-not": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js --demo",
+    "test": "node --test"
+  },
+  "keywords": [
+    "grounding",
+    "hallucination",
+    "evaluation",
+    "support",
+    "nlp"
+  ],
+  "license": "MIT"
+}
