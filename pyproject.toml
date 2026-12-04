@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groundcheck"
+version = "0.1.0"
+description = "Deterministic claim-level grounding checker for AI-generated answers against reference policies."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.35.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+groundcheck = "groundcheck.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["groundcheck*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
